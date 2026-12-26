@@ -1,0 +1,15 @@
+Certified subintervals and cells {'anchor': 128, 'bottom': 231, 'left': 23, 'real': 79, 'right': 10, 'top': 110}
+Rejected 18 altered records
+Unscaled root residual below 1e-19 and slope modulus above 0.47
+Two complex output components agreed at 132 real samples within 2e-11
+Reversal sample gap 1.015717e-06
+Tilt 0.001 sampled maximum probability difference 3.7043695e-06
+Tilt 0.002 sampled maximum probability difference 7.4136393e-06
+Reversal and two tilted controls distinguished
+pole (-2.2205410968246216908173749776385576 + 0.0085047831200736590133638739818991786j)
+pole center discrepancy 4.266895e-21
+max gauge error 5.04594e-66
+max imaginary W 0.0
+W(1/2) 2.2059448951305817
+max sampled derivative 0.07586266543
+endpoint D at six k: error below 1e-57

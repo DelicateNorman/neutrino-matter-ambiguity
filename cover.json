@@ -1,0 +1,22 @@
+{
+  "top": {
+    "edges": 32,
+    "depth": 22
+  },
+  "bottom": {
+    "edges": 32,
+    "depth": 22
+  },
+  "left": {
+    "edges": 32,
+    "depth": 22
+  },
+  "right": {
+    "edges": 32,
+    "depth": 22
+  },
+  "real": {
+    "edges": 32,
+    "depth": 22
+  }
+}

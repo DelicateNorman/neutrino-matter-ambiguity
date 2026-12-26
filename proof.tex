@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Neutrino tomography near maximal mixing},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}NEUTRINOS \quad / \quad MATTER TOMOGRAPHY}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\B}{\mathcal B}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+{\huge\bfseries\color{ink}Neutrino tomography near maximal mixing\par}
+{\large\color{green}Can an exact ambiguity persist at bounded matter strength?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad One incident mass state and one flavor probability}
+Take the two-state coherent matter model with path length scaled to one. Work in the mass basis, with $Z=\mathrm{diag}(1,-1)$, $X_{12}=X_{21}=1$, $X_{11}=X_{22}=0$. For $0\le c\le1/2$ set
+\[
+ s=\sqrt{1-c^2},\qquad \alpha=\sqrt{(1+c)/2},\quad
+ \beta=\sqrt{(1-c)/2},\quad e=(\alpha,\beta)^t,\quad d=(-\beta,\alpha)^t.
+\]
+Here $c=\cos(2\theta)$ for the mixing angle and $2ee^t-I=cZ+sX$. A pure first mass state arrives at the entrance of the medium. Its evolution and the measured probability are
+\[
+ \ii U'=\tfrac12[k Z+V(x)(cZ+sX)]U,\qquad
+ U(0,k)=I,\qquad P_V(k)=|e^t U(1,k)(1,0)^t|^2.
+\]
+For example $k=-\Delta m^2 L/(2E)$ and $V(x)=L\sqrt2 G_F n_e(Lx)$ for baseline $L$. Assume ideal probabilities for $-2\le k\le-1$ without measuring any phase. Each profile is a real nonnegative $C^1[0,1]$ function with $|V'|\le1$. No endpoint values, total column or reflection symmetry are prescribed.
+
+Let $D(c)$ be the infimum of $\max(\|V\|_\infty,\|W\|_\infty)$ over \emph{distinct} admissible profiles with $P_V=P_W$ on this interval, taking $\inf\varnothing=+\infty$.
+
+\textbf{Open problem.} Is $\liminf_{c\downarrow0}D(c)$ finite? In other words, do there exist positive $c_j\to0$ and exactly indistinguishable pairs with a common finite upper bound on their matter strengths?
+
+\subt{Partial theorem offered for review}
+We obtain
+\[
+ \boxed{\displaystyle D(0)=a_*:=\frac{\pi}{\sqrt2}<
+             \liminf_{c\downarrow0}D(c).}
+\]
+At maximal mixing the infimum is approached by strictly positive profiles arbitrarily close in $C^1$ to the constant $a_*$. An additional computer-assisted argument gives $D(c)\ge\pi$ for $0<c\le1/500$. Finiteness of the lower limit remains unresolved. All conclusions concern noiseless spectra and a specified mixing parameter, not experimental resolution.
+\page{2 \quad Two normalized amplitudes}
+Mass-to-flavor detection is motivated by the regeneration problem of Akhmedov, T\'ortola and Valle \cite{ATV}. Measuring the other incident mass state instead gives the complementary probability by unitarity. The absence of a general reversal symmetry does not prove uniqueness. We keep the exact path-ordered dynamics throughout.
+
+Let $(a(x),b(x))^t$ be the first column of $U(x,k)$, $S(x)=\int_0^x V(t)\dd t$, and define
+\[
+ \binom{A_x}{B_x}=\ee^{\ii(kx+cS(x))/2}\binom{a(x)}{b(x)}.
+\]
+Subscripts indicate path length. Write $A=A_1$, $B=B_1$ and
+\[
+ F=A+(\beta/\alpha) B,\qquad G=A-(\alpha/\beta)B .
+\]
+On the real axis $\alpha^2|F|^2=P_V$ and $\beta^2|G|^2=1-P_V$. These are entire amplitudes by the integral equation. Equality of measured probabilities on any nontrivial interval gives equality of both moduli on the full real axis by analytic continuation of each product $H(k)\overline{H(\bar k)}$.
+
+\subt{Uniform behavior in the upper half-plane}
+The equations after removal of the initial phase are
+\[
+ A_x'=-\ii sVB_x/2,\qquad
+ B_x'=\ii(k+cV)B_x-\ii sVA_x/2,\qquad (A_0,B_0)=(1,0).
+\]
+For $\Im k\ge0$ the squared norm is nonincreasing. The integral formula
+\[
+ B_x=-\frac{\ii s}2\int_0^x
+ \ee^{\ii k(x-t)+\ii c(S(x)-S(t))}V(t)A_t\,\dd t
+\]
+gives $B_x=O(1/|k|)$ by integration by parts, uniformly on bounded Lipschitz sets of profiles. Indeed $A_x'$ is uniformly bounded. Thus $A_x=1+O(1/|k|)$ too. In particular $F,G$ approach one uniformly at infinity in this closed half-plane.
+
+On the positive imaginary axis, for $y\to\infty$,
+\[
+ y B_x(\ii y)\to-\ii sV(x)/2\quad(x>0),\qquad
+ y(A(\ii y)-1)\to-\tfrac{s^2}4\int_0^1 V^2 .
+\]
+The first follows by concentration of the exponential integral, the second by dominated convergence in the $A$ equation. In particular the real parts of the $1/y$ coefficients of $F$ and $G$ agree for each profile.
+\page{3 \quad What a lost phase can change}
+For $H=F$ or $G$ divide out every open upper-half-plane zero $\zeta$, with multiplicity, by the factor
+\[
+ b_\zeta(k)=\frac{k-\zeta}{k-\bar\zeta}.
+\]
+Only finitely many occur by page 2. For two profiles with equal data, zeros on the real axis have identical multiplicities by equality of moduli. Thus the quotient of the resulting functions extends through such zeros. It and its inverse have unit boundary modulus and tend to one uniformly on upper semicircles. By the maximum principle the quotient is one. Accordingly $H_W/H_V$ is exactly the corresponding quotient of finite products of $b_\zeta$.
+
+\subt{Equal complex amplitudes determine the profile}
+Suppose both $F$ and $G$ coincide between profiles. Then $A,B$ coincide. For real $k$ the first columns of the final propagators differ only by a common scalar phase. Thus the $(2,1)$ entry of $U_W^*U_V$ vanishes at both ends of the path. Differentiating and using the special unitary form of each propagator gives, with $h=V-W$,
+\[
+ \int_0^1 h(x)\big[s(a_Wa_V-b_Wb_V)-c(b_Wa_V+a_Wb_V)\big]\dd x=0 .
+\]
+The expression in brackets has the form
+\[
+ s\ee^{-\ii c(S_W(x)+S_V(x))/2}\ee^{-\ii k x}
+       +\int_{-x}^x H(x,t)\ee^{-\ii k t}\dd t
+\]
+with bounded measurable $H$. To verify this, expand the propagators in switches of mass state, keeping the diagonal phases exact. At zero switches the first component is $\exp[-\ii(kx+cS(x))/2]$ and the second is zero. With $n\ge1$ switches at ordered locations, the frequency exponent is $-\ii k(x/2-u)$ where $u$ is time in the second state. It depends with slope of magnitude one on the last location in the variable $x/2-u$. Integrating that location first gives a density on $[-x/2,x/2]$ bounded by $(\|V\|_\infty/2)^n x^{n-1}/(n-1)!$. Multiply the series by convolution, including their leading atoms, to get the claim.
+
+Uniqueness of Fourier transforms at positive delays $0<t<1$ now implies
+\[
+ s|h(t)|\le C\int_t^1|h(x)|\dd x
+\]
+almost everywhere. Backward Gronwall gives $V=W$. This argument also applies to Lipschitz profiles.
+\page{4 \quad The shortest real zero at maximal mixing}
+We next locate the first possible loss of a phase at $c=0$. We work even with continuous controls. At a real zero of $F$ or $G$, a pure state initially at the north pole of the Bloch sphere has reached respectively the negative or positive first axis. Rescale the path to duration $T=a_*$ if $0\le V\le a_*$, so $u(t)=V(t/T)/T$ lies in $[0,1]$. With $q=|k|/T$ and coordinates $(x,y,z)$ equal to the usual Bloch components with the second sign reversed, and the first also reversed for $k<0$, the equations are
+\[
+ \dot x=q y,\qquad \dot y=u z-q x,\qquad \dot z=-u y,\qquad
+ (x,y,z)(0)=(0,0,1).
+\]
+Here $q=0$ is impossible for the target. We show that reaching either $(\pm1,0,0)$ at $T$ requires $q=1$, $u\equiv1$ and target $+1$ in these coordinates.
+
+Write $\theta=\arccos z$. The angular distance is absolutely continuous and $\dot\theta=u y/\sin\theta$ away from the poles, with $|\dot\theta|\le u$ almost everywhere. Reaching $x=-1$ would require
+\[
+ \int_0^T u\dd t\ge\pi/2,\qquad
+ \int_0^T (1-u)\dd t\ge-\int_0^T(1-u)y\dd t=1+1/q ,
+\]
+which is impossible. Take $x(T)=1$.
+
+\subt{Frequencies $0<q\le1$}
+If $y$ ever becomes negative, it does so no earlier than $\pi/2$. Indeed $z\ge0$ up to that time and
+\[
+ y(t)=\int_0^t u(v)z(v)\cos(q(t-v))\dd v.
+\]
+There is a last open interval of positive $y$ ending at $T$ since $\dot y(T)=-q$. If it starts after a negative excursion, its left endpoint has $y=0$ and $u z\ge q x$, hence $x\le1/\sqrt{1+q^2}$. Since $|\dot x|\le q\sqrt{1-x^2}$, the remaining time is at least $\arctan(q)/q\ge\pi/4$. This exceeds the available time after $\pi/2$.
+
+Therefore $y\ge0$ and $z\ge\max(1-x/q,0)$ by integration and monotonicity. Integrating the speed bound for $x$ gives
+\[
+ T\ge\int_0^1\frac{\dd x}{q\sqrt{1-x^2-\max(1-x/q,0)^2}}
+ =\frac{\arccos(-q^2)}{\sqrt{1+q^2}}+\frac{\arccos q}{q}.
+\]
+The integral bound follows first on interior subintervals to avoid endpoint singularities.
+\page{5 \quad Excluding faster precession}
+The time bound on page 4 decreases strictly to $\pi/\sqrt2$ as $q\uparrow1$. Differentiating, the terms from the two inverse cosine numerators combine to $-\sqrt{1-q^2}/[q(1+q^2)]$, and both denominator contributions are negative. Equality at one forces $z=1-x$ throughout and excludes any waiting. In fact $\int(1-u)y=0$ with $y\ge0$, and $\dot x=\sqrt{2x(1-x)}$ on the crossing. Thus $u=1$ there and by continuity on the whole interval.
+
+\subt{Frequencies $q>1$}
+On the last positive interval of $y$ we have $0\le z\le(1-x)/q$ by integration to the target. At its left endpoint $y=0$ and $x<1$. Therefore $\sqrt{1-x^2}\le(1-x)/q$, giving
+\[
+ x\le(1-q^2)/(1+q^2)<0 .
+\]
+In particular this interval crosses $x=0$ at a time $t_0$.
+
+For $1<q\le2$, the trajectory cannot enter $x<0$ before $\pi/q$. Indeed, up to the first zero of $z$ and time $\pi/q$,
+\[
+ x(t)=\int_0^t u(v)z(v)\sin(q(t-v))\dd v\ge0 .
+\]
+There cannot be a first zero of $z$ in that window. To see this, whenever $y(t)>0$ there, start at the left endpoint of that component of positivity, where $x=x_0\ge0$, $z=\sqrt{1-x_0^2}$. One has
+\[
+ z(t)\ge\sqrt{1-x_0^2}-(x(t)-x_0)/q
+ \ge (1-x_0)(1-1/q).
+\]
+For a direct uniform version, $x_0$ cannot exceed $1/\sqrt{1+q^2}$ since $\dot y\ge0$ there. This includes a component starting at zero time. Outside positive intervals $z$ cannot decrease. More formally a first zero would have positive-$y$ points arbitrarily close before it, contradicting the uniform lower bound. Hence $t_0\ge\pi/q$, and the remaining crossing requires at least $\pi/(2q)$. The total is at least $3\pi/4>T$.
+\page{6 \quad Large frequency and the first zeros}
+For $q\ge2$ use
+\[
+ T-\pi/2-(1-1/q)=\int_0^T
+ \big[(u-\dot\theta)+(1-u)(1+y)\big]\dd t .
+\]
+Both terms are nonnegative. From $t_0$ to $T$ we have $y>0$ in the interior. There the integrand is at least $1-y/\sin\theta$. Since $y\le\sqrt{1-x^2}$ and $0\le z\le(1-x)/q$, it follows that
+\[
+ T-\pi/2-(1-1/q)\ge
+ \frac1q\int_0^1\left(\frac1{\sqrt{1-x^2}}
+ -\frac1{\sqrt{1-(1-x)^2/q^2}}\right)\dd x
+ =\frac{\pi}{2q}-\arcsin(1/q).
+\]
+The resulting lower bound on $T$ increases with $q\ge2$ and already exceeds $\pi/\sqrt2$ at two. This finishes the real-frequency result.
+
+\subt{The entire functions at first contact}
+At maximal mixing for $0\le V\le a_*$ there are no open upper-half-plane zeros of $F$ or $G$. Scale the potential continuously from zero, where both functions equal one. Page 2 excludes zeros at infinity uniformly, and pages 4--5 and the estimate above exclude real zeros before the last step. The argument principle and persistence of interior zeros under uniform convergence on compact sets give the conclusion even at the last step. Page 3 thus proves injectivity up to this bound.
+
+The only possible real zeros occur for $V\equiv a_*$. For a constant $V\equiv v$ and general $c$, direct exponentiation gives
+\[
+ F=\ee^{\ii(k+cv)/2}\left[\cos(\Omega/2)
+          -\ii(k+v)\frac{\sin(\Omega/2)}{\Omega}\right],
+ \qquad \Omega^2=k^2+v^2+2ckv .
+\]
+Replace $k+v$ by $k-v$ for $G$. At $c=0,v=a_*$ the respective real zeros $-a_*,a_*$ are simple. With $\zeta(V,c)$ denoting the nearby $F$ zero, implicit differentiation gives
+\[
+ \partial_c\zeta(a_*,0)=-\frac{a_*^2}{a_*-2\ii},\qquad
+ \partial_v\zeta(v,0)|_{a_*}=\frac{a_*+2\ii}{a_*-2\ii}.
+\]
+In particular the first derivative has strictly negative imaginary part and the second strictly positive imaginary part. These signs play different roles.
+\page{7 \quad A strict separation for tilted mixing}
+For real $c$ we have the symmetry
+\[
+ G_V(k,c)=\overline{F_V(-\bar k,-c)} .
+\]
+Indeed complex conjugation at the reflected parameters followed by a $Z$ conjugation restores the differential equation. The normalizing phase transforms accordingly and the two mixing coefficients exchange. We use negative $c$ only to state this identity.
+
+Suppose there are distinct indistinguishable pairs $V_j,W_j$ with $c_j>0$ tending to zero and norms bounded by $a_*+o(1)$. Extract uniform limits using the derivative bound. They may be Lipschitz only. By continuous dependence and injectivity at zero tilt they are the same profile $V_0$.
+
+If $V_0$ is not the constant $a_*$, both limiting functions are free of zeros on the closed upper half-plane. The uniform large-$k$ estimate and local uniform convergence exclude such zeros for both profiles for large $j$. Page 3 would force equality. Thus $V_0\equiv a_*$. Choose disjoint small disks centered at $-a_*,a_*$ respectively. Each $F$ has a unique zero in its first disk and no other zeros in the closed upper half-plane outside it, and analogously for $G$ in the second disk. This follows from simplicity, Rouch\'e's theorem and page 2.
+
+\subt{Both zeros would have to be reflected}
+For either amplitude, equality of the modulus products on page 2 implies that the two nearby zeros coincide or are conjugates, since its disk is invariant under conjugation. In the first case the normalized amplitudes are equal, and in the second the ratio of the $W_j$ amplitude to the $V_j$ amplitude is exactly
+\[
+ \frac{k-\bar\zeta}{k-\zeta}
+ =1+\frac{2\Im\zeta}{y}+O(y^{-2})\quad(k=\ii y,\ y\to\infty)
+\]
+where $\zeta$ is the corresponding $V_j$ zero. This formula also holds for a flip from below to above.
+
+The real $1/y$ coefficients of the two ratios must be equal by page 2. Thus a nontrivial change in one amplitude forces a flip in both, with equal nonzero imaginary parts of the two $V_j$ zeros. By symmetry this requires
+\[
+ \Im\zeta(V_j,c_j)=\Im\zeta(V_j,-c_j).
+\]
+But $\partial_c\Im\zeta$ is strictly negative throughout a neighborhood of $(a_*,0)$ by page 6. Dependence of the root and this derivative on the profile in uniform norm follows by the fixed-circle formula for a simple root and the differentiated integral equation. This contradiction proves the strict lower separation, even before constructing ambiguities at maximal mixing.
+\page{8 \quad Realizing the change of phase}
+We work at $c=0$. Start with a constant $v>a_*$ just above threshold. By page 6 the $F$ zero $p$ near $-a_*$ has height $\eta=\Im p>0$. The corresponding $G$ zero is $q=-\bar p$. We construct a real profile $W$ on the same path with both roots reflected and both real-axis moduli unchanged. The construction uses two elementary Darboux transformations. We include the details because reality, the two different endpoint bases and the derivative constraint matter here.
+
+\subt{One rational factor}
+Write $H(x,k)=kZ/2+H_0(x)$ with $H_0$ Hermitian and off diagonal. Initially $H_0=vX/2$. Let $U$ denote the propagator for $H$, let $e_2=(0,1)^t$ and take a nonreal pole $p$. Define
+\[
+ y(x)=U(x,\bar p)e_2,\quad P=\frac{yy^*}{y^*y},\quad
+ J=(p-\bar p)P,\quad D_p(x,k)=I+\frac{J(x)}{k-p}.
+\]
+This factor is unitary on the real axis, with eigenvalue $(k-\bar p)/(k-p)$ on the selected line. Transformation of a solution by $D_p$ changes the Hamiltonian to
+\[
+ \widetilde H=(\ii D_p'+D_p H)D_p^{-1}
+ =H+\tfrac12[J,Z] .
+\]
+Indeed at $k=\bar p$ the numerator kills $y$ by differentiating $D_p(x,\bar p)y(x)=0$. The residue of the inverse has range spanned by $y$, so there is no pole there. On real $k$ the transformed Hamiltonian is Hermitian, so rational reflection rules out a pole at $p$ as well. Expansion at infinity gives the formula. The added term is Hermitian and off diagonal. The new propagator normalized at the entrance is $D_p(x,k)U(x,k)D_p(0,k)^{-1}$.
+
+\subt{Two factors}
+Perform this step at $p$, then at $q$ using the transformed propagator. Equivalently, for the second projector use the line spanned by
+\[
+ D_p(x,\bar q)U_v(x,\bar q)e_2 ,
+\]
+since the entrance factor is diagonal. Denote the product in propagation order by $D=D_qD_p$ and its $1/k$ coefficient by $J_\Sigma=2\ii\eta(P_p+P_q)$. The sets of poles and conjugate poles are disjoint because $p$ has nonzero real part and positive height.
+\page{9 \quad Reality and the exit basis}
+At each $x$ the product satisfies
+\[
+ D(x,\bar p)U_v(x,\bar p)e_2=0,\qquad
+ D(x,\bar q)U_v(x,\bar q)e_2=0.
+\]
+These conditions uniquely specify a rational matrix unitary on the real line, tending to $I$ at infinity, with only the indicated simple poles and determinant
+\[
+ \det D=\frac{(k-\bar p)(k-\bar q)}{(k-p)(k-q)}.
+\]
+In fact for any second such matrix $\widehat D$, the ratio $\widehat D D^{-1}$ is regular at $\bar p,\bar q$ by the kernel conditions on the residues of $D^{-1}$. The inverse ratio is regular there as well. Unitary reflection eliminates the remaining possible poles, so the ratio is the identity.
+
+The original propagator obeys $U_v(x,k)=Z\overline{U_v(x,-\bar k)}Z$. The same reflection on $D$ preserves the two kernel conditions, interchanging them. By uniqueness it fixes $D$. Thus $J_\Sigma=-Z\overline{J_\Sigma}Z$ and its off-diagonal entries are real. The final Hamiltonian has exactly the required form with
+\[
+ W(x)=v-2(J_\Sigma)_{12}(x).
+\]
+The projectors are smooth and never require division by zero, since the propagated vectors are nonzero and the factor evaluated at the other conjugate pole is invertible.
+
+\subt{The measured amplitudes}
+At the entrance both projectors select $e_2$, so $D(0,k)$ fixes the incident state. At the exit $F(p)=0$ implies $U_v(1,p)(1,0)^t$ lies on the $d$ line. Because $U_v(1,p)^*U_v(1,\bar p)=I$, the vector $U_v(1,\bar p)e_2$ lies on the $e$ line. Thus $P_p(1)=ee^t$. In the same way $G(q)=0$ makes the second line the $d$ line, unchanged by the first factor. Consequently
+\[
+ F_W=F_v\frac{k-\bar p}{k-p},\qquad
+ G_W=G_v\frac{k-\bar q}{k-q}.
+\]
+In particular $W\ne v$ and the probabilities agree for every real $k$. These identities are exact, regardless of how small the differences between the controls may be.
+\page{10 \quad A concrete indistinguishable pair}
+For a rank-one orthogonal projector $P$ on a propagated line the derivative satisfies
+$\|P'\|=\|(I-P)H(x,\bar p)P\|\le\|H(x,\bar p)\|$, by differentiating the projection and using the two orthogonal blocks. In the second step the added Hamiltonian has norm at most $2\eta$ by the commutator bound. Therefore
+\[
+ \|W-v\|_\infty\le 8\eta,\qquad
+ \|W'\|_\infty\le 4\eta(|p|+v+2\eta).
+\]
+As $v\downarrow a_*$ both bounds tend to zero. This proves admissibility, positivity and $D(0)=a_*$ together with page 6.
+
+\subt{A fixed example for independent checks}
+Take $v=223/100$. For the bracket in the constant-$F$ formula on page 6 at $c=0$, the program \texttt{check.py} checks residual below $10^{-19}$ and derivative modulus above $0.47$ at
+\[
+ p_0=-2.22054109682462169082+0.00850478312007365901\,\ii .
+\]
+The bracket is $\sqrt 2$ times the raw detection amplitude. On the disk of radius $10^{-16}$ about $p_0$ its second derivative has modulus below one, by two ordered insertions of $Z/2$ in the propagator and the bound $\|U(x,k)\|\le\exp(x|\Im k|/2)$. Comparing with the linear term on the circle proves existence of a unique zero in this disk by Rouch\'e's theorem. The estimates above give $W>2.16$ and $|W'|<0.16$. Use this exact root in the formulas on pages 8--9.
+
+\includegraphics[width=\linewidth]{profiles.png}
+
+{\small Left: the two profiles. Right: computed difference $P_W-P_v$ for the same profiles at three mixing settings. The equality at zero tilt follows from the construction. The other curves and the finite precision propagation are diagnostics.}
+\page{11 \quad A quantitative exclusion for nonzero tilt}
+The preceding proof of strict separation does not require computation. We now give a stronger, computer-assisted result:
+\[
+ \boxed{\quad 0<c\le 1/500,\quad \int_0^1 V\le\pi,\quad\int_0^1 W\le\pi,
+ \quad P_V=P_W\quad\Longrightarrow\quad V=W .\quad}
+\]
+Thus $D(c)\ge\pi$ on this punctured interval. The mechanism uses information that becomes inaccessible at exactly zero tilt.
+
+\subt{Endpoint and column information}
+Put $\mu=\int_0^1 V$. As $k\to+\infty$ on the real axis, integration by parts on page 2 gives
+\[
+ B=\frac{s}{2k}\big[V(1)-\ee^{\ii k+\ii c\mu}V(0)\big]+o(k^{-1}).
+\]
+Indeed $A_x=1+O(1/k)$, $A_x'=O(1/k)$ there. The remaining integral after integration by parts has an integrable Fourier density independent of $k$ up to an $O(1/k)$ error in $L^1$, so the Riemann--Lebesgue lemma applies. Since $|A|^2=1-|B|^2$,
+\[
+ P_V=\alpha^2+\frac{s^2}{2k}\,[V(1)-V(0)\cos(k+c\mu)]+o(k^{-1}).
+\]
+Equal data determine $V(1)$ and $V(0)\exp(\ii c\mu)$ by taking sequences $k=2\pi n+t$ at fixed phases $t$. When $V(0)>0$, nonnegativity and the stated bounds on $c,\mu$ give the column exactly.
+
+If either column exceeds $1.9$, that profile has $V(0)\ge\mu-1/2>0$ by the derivative bound, renaming the profiles if necessary. In this case the two columns must coincide. At $k=0$ all generators commute, and
+\[
+ F(0)=\ee^{-\ii(1-c)\mu/2},\qquad G(0)=\ee^{\ii(1+c)\mu/2}.
+\]
+Both values are therefore common to the pair.
+
+\subt{Consequence for a single changed root}
+For either normalized amplitude, if its zeros in the upper half-plane can change only by reflecting a single nonreal root, page 3 gives the ratio $(k-\bar\zeta)/(k-\zeta)$. Its value at zero differs from one. The column information forbids such a change. The next two pages justify the single-root condition without assuming the profiles are constant.
+\page{12 \quad Locating all candidate roots}
+Use the raw amplitude $f_V(k,c)=e^tU(1,k)(1,0)^t$ with the same zeros as $F$. For the constant control $\mu$ at zero tilt write
+\[
+ f(k,\mu)=\frac1{\sqrt2}\left[\cos(\Omega/2)-\ii(k+\mu)\frac{\sin(\Omega/2)}{\Omega}\right],
+ \qquad \Omega^2=k^2+\mu^2 .
+\]
+With $b=|\Im k|/2$ we claim
+\[
+ \ee^{-b}|f_V(k,c)-f(k,\mu)|
+ \le\min\{|k|/24,1/\sqrt{48}\}+3|c|
+ \quad (|c|\le1/500,\ \mu\le\pi).
+ \tag{6}
+\]
+Every propagator on a subinterval of length $l$ has norm at most $\exp(bl)$ by the Hermitian part of the evolution generator. Changing the detecting vector costs at most $|c|$ after scaling since its derivative has norm $1/(2s)$. Duhamel's formula for replacing $cZ+sX$ by $X$ costs at most $\mu\sqrt{2/(1+s)}|c|/2\le2|c|$.
+
+At zero tilt replacing $V$ by $\mu$ costs at most $\|V-\mu\|_1/2\le1/\sqrt{48}$ since the variance is bounded by $\tfrac12\int_0^1\int_0^1(x-y)^2\dd x\dd y=1/12$. Alternatively integrate the Duhamel expression by parts with the primitive
+\[
+ D(x)=\int_0^x(V-\mu)=\int_0^x\int_x^1(V(t)-V(r))\dd r\dd t,
+ \qquad |D(x)|\le x(1-x)/2 .
+\]
+Here direct differentiation of $U_V(1,x) X U_\mu(x,0)$ also produces a scalar term proportional to $V-\mu$. To avoid this term, interpolate the profile as $\mu+t(V-\mu)$ and differentiate the propagator in $t$. The two subpropagators in this derivative use the \emph{same} profile, so differentiating their inserted $X$ in $x$ costs at most $\ee^b|k|$ by the commutator with $kZ/2$. Integrate by parts in $x$ and then integrate in $t$. This gives $\tfrac12 |k|\int_0^1|D|\le |k|/24$ and proves (6).
+
+For real $k\ge0$ or $k\le-5$, $0\le\mu\le\pi$, we have $|f|\ge(5-\pi)/\sqrt{2(25+\pi^2)}>1/\sqrt{48}+3/500$ by the squared modulus formula (at the origin take the limit). The remaining comparisons use a finite calculation.
+\page{13 \quad A continuous contour certificate}
+Let $\mathcal R=[-5,0]+\ii[-3/2,3/2]$. The program \texttt{verify.py} checks
+\[
+ \ee^{-b}|f(k,\mu)|>\min\{|k|/24,1/\sqrt{48}\}+3/500+0.001
+\]
+on $[-5,0]\times[0,1.9]$ in $(k,\mu)$ and on $\partial\mathcal R\times[1.9,22/7]$. For a cell centered at $(k_0,\mu_0)$ of half-widths $d_k,d_\mu$, the loss in $|f|$ is bounded by $\exp(\max b)(d_k+d_\mu)/2$ by differentiation of the propagator. Use $|k_0|+d_k$ in the right side and $\exp(\max b)$ for the exponential factor. The program bisects the longer coordinate until each comparison succeeds, failing on exhaustion of a depth limit. It uses 160-bit ball arithmetic on 79 real cells and 374 boundary cells.
+
+\subt{Counting at the reference point}
+At $\mu=a_*$ there is exactly one zero inside $\mathcal R$. In fact $g(k)=f(k,a_*)/(k+a_*)$ is entire by page 6. On the boundary the checker verifies $\Re g>0.10$ on 32 intervals per side. The derivative bound is $\exp(3/4)/8$ since
+\[
+ g(k)=\int_0^1 f_k(-a_*+t(k+a_*),a_*)\dd t,
+ \qquad |f_{kk}|\le\exp(3/4)/4
+\]
+by two ordered insertions of $Z/2$. The harmonic minimum principle gives $\Re g>0$ throughout.
+
+\subt{Transporting the count}
+For columns up to $1.9$, scaling the profile from zero never produces real roots, so there are no closed upper-half-plane zeros. For columns from $1.9$ to $\pi$ the rectangle boundary is free of zeros by (6). The count inside remains one by continuously connecting to the reference control, interpolating both potential and tilt. There are no other closed upper-half-plane zeros: along scaling from column $1.9$, none can enter through the rectangle, the remaining real boundary, or infinity by page 2. These conclusions apply also to $G$ by reflection and changing the sign of $c$.
+
+For an equal-data pair with large column, the unique zeros of each amplitude in its rectangle must coincide or be conjugate by the entire product identity, since each rectangle is invariant under conjugation. Page 11 rules out a nontrivial flip. In the small-column case neither amplitude has upper zeros. In both cases page 3 proves equality of the profiles. \hfill$\square$
+\page{14 \quad Scope and related work}
+The observable is the probability of detecting a flavor given a mass eigenstate at the entrance of a single path. The conclusions depend on a known mixing angle and a continuum of exact energies. Even if two signals differ analytically, their difference can be extremely small in an experimental window. We have no stability estimate.
+
+\subt{What is known in related settings}
+Akhmedov, T\'ortola and Valle \cite{ATV} discuss asymmetric profiles and the absence of the usual reversal symmetry in Section 3. Section 4 develops a linear inversion and Section 5 discusses a nonlinear regime. The general uniqueness suggested by the reversal discussion is precisely where caution is needed. The pair on page 10 is at maximal mixing and appreciable column, outside the weak-potential inversion used there. We make no claim of an ambiguity for solar mixing parameters. Other approaches include numerical fitting of a density on a single baseline \cite{OW} and the use of many paths in coherent quantum tomography \cite{I}.
+
+The related Physics Commons problem \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/8628}{PC-90964} uses flavor incidence and allows reversal. See Qian's \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9188}{survival phase recovery}, our \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9361}{endpoint conditions} and Soga's \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9572}{generic slope results}. We share the use of phase recovery and endpoint information. Here the incident and detected bases differ and the question is about the threshold for any exact ambiguity as the mixing angle changes.
+
+For general context on the reflection of zeros, pulse synthesis and Darboux transformations see \cite{JKP,M,D}. We give the arguments needed for this normalization directly. We did not locate the threshold question or the above pair in these works.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{ATV} E. Kh. Akhmedov, M. A. T\'ortola and J. W. F. Valle, \emph{Geotomography with solar and supernova neutrinos}, \href{https://arxiv.org/abs/hep-ph/0502154v2}{hep-ph/0502154v2}.
+\bibitem{OW} T. Ohlsson and W. Winter, \emph{Reconstruction of the Earth's matter density profile using a single neutrino baseline}, \href{https://arxiv.org/abs/hep-ph/0105293v2}{hep-ph/0105293v2}.
+\bibitem{I} J. Ilmavirta, \emph{Coherent quantum tomography}, \href{https://arxiv.org/abs/1507.00558v2}{arXiv:1507.00558v2}, Section 5.
+\bibitem{JKP} P. Jaming, K. Kellay and R. Perez III, \emph{On the effect of zero-flipping on the stability of the phase retrieval problem in the Paley--Wiener class}, \href{https://arxiv.org/abs/2103.05937v1}{arXiv:2103.05937v1}.
+\bibitem{M} J. F. Magland, \emph{Discrete inverse scattering theory for NMR pulse design}, \href{https://arxiv.org/abs/0903.4363v1}{arXiv:0903.4363v1}.
+\bibitem{D} T. Aktosun and C. van der Mee, \emph{A unified approach to Darboux transformations}, \href{https://arxiv.org/abs/0905.0520v1}{arXiv:0905.0520v1}, Sections 5--6.
+\end{thebibliography}
+\endgroup
+\end{document}
